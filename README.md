@@ -1,12 +1,13 @@
-# Razor Ping App
+# Razor Host Check App
 
-A simple network ping utility built with ASP.NET Core Razor Pages. This web application allows users to test network connectivity and measure response times to any host or IP address.
+A simple host reachability checker built with ASP.NET Core Razor Pages. This web application allows users to test connectivity and measure response times to any web host or URL using HTTP requests.
 
 ## Features
 
-- **Easy to Use Interface**: Simple web form with text input for addresses
-- **Real-time Results**: Instant feedback on network connectivity and response times
-- **Service-based Architecture**: Uses dependency injection with a dedicated ping service
+- **Easy to Use Interface**: Simple web form with text input for URLs and hostnames
+- **Real-time Results**: Instant feedback on host reachability and HTTP response times
+- **Azure Compatible**: Uses HttpClient instead of ICMP ping for cloud compatibility
+- **Service-based Architecture**: Uses dependency injection with a dedicated reachability service
 - **Bootstrap UI**: Responsive and modern user interface
 - **Error Handling**: Comprehensive error handling and user feedback
 
@@ -14,9 +15,18 @@ A simple network ping utility built with ASP.NET Core Razor Pages. This web appl
 
 - **ASP.NET Core 10.0**: Web framework
 - **Razor Pages**: Server-side rendered pages
-- **C# Ping Service**: Uses `System.Net.NetworkInformation.Ping`
+- **HttpClient**: For HTTP-based reachability checks
 - **Bootstrap 5**: CSS framework for responsive design
 - **Dependency Injection**: Clean architecture with injected services
+
+## Key Changes for Azure Compatibility
+
+This application uses **HttpClient** instead of the traditional `System.Net.NetworkInformation.Ping` class because:
+
+- ICMP ping is often restricted in cloud environments like Azure App Service
+- HTTP-based checks work reliably across different hosting platforms
+- Provides additional information like HTTP status codes
+- Better suited for checking web service availability
 
 ## Getting Started
 
@@ -50,13 +60,14 @@ A simple network ping utility built with ASP.NET Core Razor Pages. This web appl
 
 ## Usage
 
-1. Navigate to the "Ping Tool" page from the main navigation
-2. Enter an IP address or hostname in the text field
-   - Examples: `google.com`, `8.8.8.8`, `microsoft.com`, `1.1.1.1`
-3. Click the "Ping" button
+1. Navigate to the "Host Check" page from the main navigation
+2. Enter a URL or hostname in the text field
+   - Examples: `google.com`, `https://microsoft.com`, `http://example.com`, `api.github.com`
+3. Click the "Check Reachability" button
 4. View the results, including:
    - Success/failure status
-   - Response time in milliseconds (if successful)
+   - HTTP status code (if successful)
+   - Response time in milliseconds
    - Error messages (if failed)
 
 ## Project Structure

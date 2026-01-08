@@ -17,8 +17,8 @@ namespace RazorPingApp.Pages
         }
 
         [BindProperty]
-        [Required(ErrorMessage = "Please enter an address to ping")]
-        [Display(Name = "Address to ping")]
+        [Required(ErrorMessage = "Please enter an address to check")]
+        [Display(Name = "Address to check")]
         public string? Address { get; set; }
 
         public PingResult? LastPingResult { get; set; }
@@ -36,21 +36,21 @@ namespace RazorPingApp.Pages
 
             try
             {
-                LastPingResult = await _pingService.PingAsync(Address!);
+                LastPingResult = await _pingService.CheckReachabilityAsync(Address!);
                 
                 if (LastPingResult.Success)
                 {
-                    TempData["SuccessMessage"] = $"Ping to {LastPingResult.Address} successful! Response time: {LastPingResult.RoundtripTime} ms";
+                    TempData["SuccessMessage"] = $"Host {LastPingResult.Address} is reachable! Response time: {LastPingResult.ResponseTime} ms (HTTP {LastPingResult.StatusCode})";
                 }
                 else
                 {
-                    TempData["ErrorMessage"] = $"Ping to {LastPingResult.Address} failed: {LastPingResult.ErrorMessage}";
+                    TempData["ErrorMessage"] = $"Host {LastPingResult.Address} is not reachable: {LastPingResult.ErrorMessage}";
                 }
             }
             catch (Exception ex)
             {
-                _logger.LogError(ex, "Error during ping operation");
-                TempData["ErrorMessage"] = "An error occurred while trying to ping the address.";
+                _logger.LogError(ex, "Error during reachability check");
+                TempData["ErrorMessage"] = "An error occurred while trying to check the host reachability.";
             }
 
             return Page();

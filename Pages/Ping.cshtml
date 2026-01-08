@@ -1,12 +1,12 @@
 @page
 @model RazorPingApp.Pages.PingModel
 @{
-    ViewData["Title"] = "Ping Tool";
+    ViewData["Title"] = "Host Reachability Check";
 }
 
 <div class="row">
     <div class="col-md-6">
-        <h2>Network Ping Tool</h2>
+        <h2>Host Reachability Check</h2>
         
         @if (TempData["SuccessMessage"] != null)
         {
@@ -28,16 +28,16 @@
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
             
             <div class="mb-3">
-                <label asp-for="Address" class="form-label">Address to Ping</label>
-                <input asp-for="Address" class="form-control" placeholder="Enter IP address or hostname (e.g., google.com, 8.8.8.8)" />
+                <label asp-for="Address" class="form-label">Address to Check</label>
+                <input asp-for="Address" class="form-control" placeholder="Enter URL or hostname (e.g., google.com, https://microsoft.com)" />
                 <span asp-validation-for="Address" class="text-danger"></span>
                 <div class="form-text">
-                    Enter an IP address or hostname to ping. Examples: google.com, 8.8.8.8, microsoft.com
+                    Enter a URL or hostname to check reachability. Examples: google.com, https://microsoft.com, api.github.com
                 </div>
             </div>
             
             <button type="submit" class="btn btn-primary">
-                <i class="bi bi-wifi"></i> Ping
+                <i class="bi bi-wifi"></i> Check Reachability
             </button>
         </form>
 
@@ -56,7 +56,7 @@
                         <dd class="col-sm-9">
                             @if (Model.LastPingResult.Success)
                             {
-                                <span class="badge bg-success">@Model.LastPingResult.Status</span>
+                                <span class="badge bg-success">@Model.LastPingResult.Status (HTTP @Model.LastPingResult.StatusCode)</span>
                             }
                             else
                             {
@@ -67,7 +67,7 @@
                         @if (Model.LastPingResult.Success)
                         {
                             <dt class="col-sm-3">Response Time:</dt>
-                            <dd class="col-sm-9">@Model.LastPingResult.RoundtripTime ms</dd>
+                            <dd class="col-sm-9">@Model.LastPingResult.ResponseTime ms</dd>
                         }
                         
                         @if (!string.IsNullOrEmpty(Model.LastPingResult.ErrorMessage))
@@ -84,20 +84,24 @@
     <div class="col-md-6">
         <div class="card">
             <div class="card-header">
-                <h5>About Network Ping</h5>
+                <h5>About Host Reachability Check</h5>
             </div>
             <div class="card-body">
                 <p>
-                    Ping is a network utility that tests the reachability of a host on an Internet Protocol (IP) network. 
-                    It measures the round-trip time for messages sent from the originating host to a destination computer.
+                    This tool tests the reachability of a host by making HTTP requests. It measures response times and 
+                    determines if a web server is accessible at the given address. This method works well in cloud environments 
+                    where traditional ping might be restricted.
                 </p>
                 <h6>Examples of valid addresses:</h6>
                 <ul>
                     <li><code>google.com</code> - Domain name</li>
-                    <li><code>8.8.8.8</code> - Google DNS server</li>
-                    <li><code>1.1.1.1</code> - Cloudflare DNS server</li>
-                    <li><code>microsoft.com</code> - Microsoft website</li>
+                    <li><code>https://microsoft.com</code> - Full URL with HTTPS</li>
+                    <li><code>http://example.com</code> - Full URL with HTTP</li>
+                    <li><code>api.github.com</code> - API endpoint</li>
                 </ul>
+                <p><small class="text-muted">
+                    Note: This tool uses HTTP requests instead of ICMP ping for Azure compatibility.
+                </small></p>
             </div>
         </div>
     </div>

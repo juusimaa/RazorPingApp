@@ -5,6 +5,13 @@ var builder = WebApplication.CreateBuilder(args);
 // Add services to the container.
 builder.Services.AddRazorPages();
 
+// Register HttpClient with timeout configuration
+builder.Services.AddHttpClient<IPingService, PingService>(client =>
+{
+    client.Timeout = TimeSpan.FromSeconds(10);
+    client.DefaultRequestHeaders.Add("User-Agent", "RazorPingApp/1.0");
+});
+
 // Register the ping service
 builder.Services.AddScoped<IPingService, PingService>();
 
