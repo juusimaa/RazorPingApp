@@ -1,0 +1,16 @@
+namespace RazorPingApp.Services
+{
+    public interface IPingService
+    {
+        Task<PingResult> PingAsync(string address);
+    }
+
+    public class PingResult
+    {
+        public bool Success { get; set; }
+        public long RoundtripTime { get; set; }
+        public string Status { get; set; } = string.Empty;
+        public string ErrorMessage { get; set; } = string.Empty;
+        public string Address { get; set; } = string.Empty;
+    }
+}

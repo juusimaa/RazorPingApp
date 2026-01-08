@@ -1,0 +1,42 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Home page";
+}
+
+<div class="text-center">
+    <h1 class="display-4">Razor Ping App</h1>
+    <p class="lead">A simple network ping utility built with ASP.NET Core Razor Pages.</p>
+    <hr class="my-4">
+    <p>Test network connectivity and measure response times to any host or IP address.</p>
+    <a class="btn btn-primary btn-lg" asp-page="/Ping" role="button">
+        <i class="bi bi-wifi"></i> Start Ping Tool
+    </a>
+</div>
+
+<div class="row mt-5">
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body text-center">
+                <h5 class="card-title">Easy to Use</h5>
+                <p class="card-text">Simply enter an IP address or hostname and click ping to test connectivity.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body text-center">
+                <h5 class="card-title">Real-time Results</h5>
+                <p class="card-text">Get instant feedback on network connectivity and response times.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body text-center">
+                <h5 class="card-title">Built with .NET</h5>
+                <p class="card-text">Powered by ASP.NET Core with dependency injection and clean architecture.</p>
+            </div>
+        </div>
+    </div>
+</div>
